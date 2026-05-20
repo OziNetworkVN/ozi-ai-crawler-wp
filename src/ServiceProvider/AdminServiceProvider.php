@@ -25,8 +25,10 @@ use OziCrawler\Admin\Menu;
 use OziCrawler\Admin\Notices;
 use OziCrawler\Container;
 use OziCrawler\Db\Database;
+use OziCrawler\Model\ModelService;
 use OziCrawler\Observability\AuditService;
 use OziCrawler\Observability\HealthService;
+use OziCrawler\Prompt\PromptService;
 use OziCrawler\Settings\Settings;
 
 final class AdminServiceProvider implements ServiceProviderInterface
@@ -42,7 +44,12 @@ final class AdminServiceProvider implements ServiceProviderInterface
         $c->singleton(Menu::class, fn($c) => new Menu($c));
 
         // Simple controllers (no deps)
-        $c->singleton(DashboardController::class, fn() => new DashboardController());
+        $c->singleton(DashboardController::class, fn($c) => new DashboardController(
+            $c->get(Database::class),
+            $c->get(HealthService::class),
+            $c->get(PromptService::class),
+            $c->get(ModelService::class)
+        ));
         $c->singleton(SourcesController::class, fn() => new SourcesController());
         $c->singleton(PromptsController::class, fn() => new PromptsController());
         $c->singleton(ModelsController::class, fn() => new ModelsController());

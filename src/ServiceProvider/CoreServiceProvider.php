@@ -20,6 +20,8 @@ use OziCrawler\Extraction\HtmlFetcher;
 use OziCrawler\Extraction\SelectorEngine;
 use OziCrawler\Extraction\TransformPipeline;
 use OziCrawler\Mapping\MappingService;
+use OziCrawler\Model\ModelService;
+use OziCrawler\Prompt\PromptService;
 use OziCrawler\Media\ImageDownloader;
 use OziCrawler\Media\ImageSizeGuard;
 use OziCrawler\Media\MediaJobRepository;
@@ -85,6 +87,14 @@ final class CoreServiceProvider implements ServiceProviderInterface
             $c->get(Encryption::class)
         ));
         $c->singleton(ProxyPoolService::class, fn($c) => new ProxyPoolService($c->get(Database::class)));
+
+        // Prompt & Model profile services (admin CRUD-backed)
+        $c->singleton(PromptService::class, fn($c) => new PromptService($c->get(Database::class)));
+        $c->singleton(ModelService::class, fn($c) => new ModelService(
+            $c->get(Database::class),
+            $c->get(Encryption::class),
+            $c->get(ProviderRegistry::class)
+        ));
 
         // Source & Adapter
         $c->singleton(SourceRepository::class, fn($c) => new DbSourceRepository($c->get(Database::class)));

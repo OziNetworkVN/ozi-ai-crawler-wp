@@ -28,7 +28,10 @@ use OziCrawler\Rest\Controller\SourceRest;
 use OziCrawler\Rest\Controller\StatsRest;
 use OziCrawler\Rest\RestBootstrap;
 use OziCrawler\Rest\RouteRegistrar;
+use OziCrawler\Model\ModelService;
+use OziCrawler\Prompt\PromptService;
 use OziCrawler\Security\Encryption;
+use OziCrawler\Settings\Settings;
 use OziCrawler\Source\SourceService;
 
 final class RestServiceProvider implements ServiceProviderInterface
@@ -45,9 +48,18 @@ final class RestServiceProvider implements ServiceProviderInterface
             $c->get(SourceService::class),
             $c->get(AuditService::class)
         ));
-        $c->singleton(PromptRest::class, fn() => new PromptRest());
-        $c->singleton(ModelRest::class, fn() => new ModelRest());
-        $c->singleton(SettingsRest::class, fn() => new SettingsRest());
+        $c->singleton(PromptRest::class, fn($c) => new PromptRest(
+            $c->get(PromptService::class),
+            $c->get(AuditService::class)
+        ));
+        $c->singleton(ModelRest::class, fn($c) => new ModelRest(
+            $c->get(ModelService::class),
+            $c->get(AuditService::class)
+        ));
+        $c->singleton(SettingsRest::class, fn($c) => new SettingsRest(
+            $c->get(Settings::class),
+            $c->get(AuditService::class)
+        ));
 
         $c->singleton(KeyRest::class, fn($c) => new KeyRest(
             $c->get(Database::class),
