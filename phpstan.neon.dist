@@ -1,0 +1,18 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 5
+    paths:
+        - src
+    excludePaths:
+        - src/Admin/View/*
+    bootstrapFiles:
+        - phpstan-bootstrap.php
+    ignoreErrors:
+        # AS functions ship via runtime require, not autoloaded
+        - '#Function as_[a-z_]+ not found#'
+        # Imagick is optional ext
+        - '#Class Imagick not found#'
+        # Skip iterable-value-type for now (would require ~200 PHPDoc generic annotations)
+        - identifier: missingType.iterableValue

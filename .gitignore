@@ -1,0 +1,66 @@
+# === Composer / vendor ===
+# Vendor gốc — sinh ra bởi `composer install`
+/vendor/
+# Vendor đã scope namespace bởi Strauss — sinh ra bởi build pipeline
+/vendor-scoped/
+/vendor-prefixed/
+
+# === Build artifacts ===
+/build/
+*.zip
+*.tar.gz
+
+# === Tests / coverage ===
+/coverage/
+/.phpunit.cache/
+/.phpunit.result.cache
+.phpunit.cache/
+
+# === Static analysis caches ===
+/.phpstan-cache/
+phpstan-baseline.neon
+
+# === Logs ===
+*.log
+/logs/
+debug.log
+
+# === Claude Code local settings ===
+/.claude/settings.local.json
+
+# === IDE / editor ===
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+.project
+.buildpath
+.settings/
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# === Env / secrets ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# === WordPress dev (Laragon) ===
+wp-config-local.php
+wp-content/uploads/
+wp-content/cache/
+
+# === Misc ===
+*.bak
+*.tmp
+.tmp/
+node_modules/
+npm-debug.log
+yarn-error.log
